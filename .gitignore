@@ -1,0 +1,26 @@
+# Hadoop data - never upload
+data/
+logs/
+
+# Worker-specific local data
+workers/
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+credentials/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+
+# Large archives
+*.tar
+*.tar.gz
+
+# Operating system files
+.DS_Store
+Thumbs.db
