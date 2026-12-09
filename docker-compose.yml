@@ -1,7 +1,7 @@
 
 services:
   hadoop-master:
-    image: anzar/hadoop:3.5.0
+    image: malikanzar/hadoop-cluster:3.5.0
     container_name: hadoop-master
     hostname: ubuntu
     network_mode: host
