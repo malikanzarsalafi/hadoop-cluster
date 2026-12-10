@@ -1,1 +1,18 @@
-# Hitesh worker configuration - NOT READY
+services:
+  hadoop-worker-hitesh:
+    image: malikanzar/hadoop-cluster:3.5.0
+    container_name: hadoop-worker-hitesh
+    hostname: hitesh
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      NODE_ROLE: worker
+    volumes:
+      - ./worker-config/hitesh/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./worker-config/hitesh/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./worker-config/hitesh/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./worker-config/hitesh/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./worker-data/hitesh/datanode:/data/datanode
+      - ./worker-logs/hitesh:/opt/hadoop/logs
+      - ./scripts/start-hadoop.sh:/scripts/start-hadoop.sh:ro
+    command: ["bash", "/scripts/start-hadoop.sh"]
